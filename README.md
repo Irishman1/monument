@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STONERIP — интернет-магазин гранитных памятников
 
-## Getting Started
+Next.js 16 (App Router, TypeScript, Tailwind v4) витрина с каталогом, корзиной,
+оформлением заказа, встроенным 3D-конструктором, двумя языковыми версиями
+(RU/UA), двумя цветовыми темами и простой админ-панелью.
 
-First, run the development server:
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт откроется на http://localhost:3000 и автоматически перенаправит на `/ru`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Админ-панель
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+URL: `/admin`
+Пароль по умолчанию: `stonerip2025` (переопределяется переменной окружения
+`ADMIN_PASSWORD`).
 
-## Learn More
+В админке: товары (цена, топ/популярное, добавление/удаление), заявки с сайта
+(корзина, «в один клик», конструктор, форма контактов), FAQ, отзывы, контакты
+и ссылка на конструктор.
 
-To learn more about Next.js, take a look at the following resources:
+## Переменные окружения
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Переменная | Назначение | По умолчанию |
+| --- | --- | --- |
+| `ADMIN_PASSWORD` | пароль входа в `/admin` | `stonerip2025` |
+| `CRM_WEBHOOK_URL` | URL, на который пересылается каждый новый заказ (POST JSON) | не задан — пересылка отключена |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Важные ограничения демо-версии
 
-## Deploy on Vercel
+- **Данные хранятся в JSON-файлах** (`src/data/*.json`) через файловую
+  систему сервера. Это отлично работает на обычном Node-хостинге (VPS,
+  Railway, Render, Docker) но **не будет сохраняться на serverless-хостингах
+  с read-only ФС** (Vercel/Netlify Functions) — там нужно подключить базу
+  данных (Postgres/Supabase/MongoDB) вместо `src/lib/json-store.ts` и
+  `src/lib/orders-store.ts`.
+- **Оплата не подключена.** Есть полноценный флоу корзина → чекаут → заявка,
+  но реального платёжного шлюза (LiqPay/Fondy/Stripe) нет — интеграция
+  требует ваших мерчант-реквизитов.
+- **Фото товаров — временные стоковые изображения** с Unsplash (бесплатные
+  для использования), подобранные по темам «гранит», «памятники»,
+  «кладбище». Перед запуском в продакшн замените на реальные фото ваших
+  изделий через `/admin/products` или напрямую в `src/lib/images.ts`.
+- **CRM не подключена** — есть точка интеграции `CRM_WEBHOOK_URL`
+  (`src/app/api/orders/route.ts`), достаточно указать URL вашего вебхука.
+- Каталог (62 модели) сгенерирован скриптом `scripts/generate-products.mjs`
+  для наполнения демо — не реальные позиции ассортимента.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Структура
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/[locale]/…` — публичные страницы (ru/ua)
+- `src/app/admin/…` — админ-панель
+- `src/app/api/…` — API-роуты (заказы, админ CRUD)
+- `src/data/*.json` — товары, FAQ, отзывы, контакты, заказы
+- `src/lib/…` — данные, i18n, корзина (zustand), SEO-хелперы
+- `src/components/…` — UI-компоненты

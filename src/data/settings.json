@@ -1,0 +1,13 @@
+{
+  "phone": "+380 (67) 123-45-67",
+  "phoneHref": "+380671234567",
+  "email": "info@stonerip.com",
+  "addressRu": "г. Днепр, ул. Гранитная, 12",
+  "addressUa": "м. Дніпро, вул. Гранітна, 12",
+  "workHoursRu": "Пн–Сб: 09:00–18:00, Вс — выходной",
+  "workHoursUa": "Пн–Сб: 09:00–18:00, Нд — вихідний",
+  "telegram": "https://t.me/stonerip",
+  "viber": "viber://chat?number=%2B380671234567",
+  "instagram": "https://instagram.com/stonerip",
+  "configuratorUrl": "https://deft-cocada-b43129.netlify.app/?embed=1"
+}
